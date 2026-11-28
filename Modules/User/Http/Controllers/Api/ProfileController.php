@@ -34,7 +34,7 @@ class ProfileController extends Controller
     {
         $user = $this->auth->user();
 
-        $this->user->update($user, $request->all());
+        $this->user->update($user, $request->only(['email', 'first_name', 'last_name', 'password']));
 
         return response()->json([
             'errors' => false,
