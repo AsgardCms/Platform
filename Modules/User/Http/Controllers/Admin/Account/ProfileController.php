@@ -51,7 +51,7 @@ class ProfileController extends AdminBaseController
     {
         $user = $this->auth->user();
 
-        $this->user->update($user, $request->all());
+        $this->user->update($user, $request->only(['email', 'first_name', 'last_name', 'password']));
 
         return redirect()->back()
             ->withSuccess(trans('user::messages.profile updated'));
